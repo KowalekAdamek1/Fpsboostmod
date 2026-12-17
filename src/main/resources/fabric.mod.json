@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "fpsoverdrive",
+  "version": "${version}",
+  "name": "FPS OVERDRIVE",
+  "description": "Client-side performance toolkit with hardware-aware optimization profiles and per-sound controls.",
+  "authors": ["FPS OVERDRIVE Team"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.fpsoverdrive.FpsOverdriveClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
