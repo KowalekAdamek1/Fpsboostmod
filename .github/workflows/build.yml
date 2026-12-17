@@ -2,46 +2,45 @@
 name: Build FPS OVERDRIVE
 
 on:
-  push:
-    branches:
-      - main
-      - master
-  pull_request:
   workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build Fabric 1.21.11 Mod
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Java 21
+      - name: Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
 
-      - name: Set up Gradle 9.2.1
+      - name: Gradle 9.2.1
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
 
-      - name: Verify Java
-        run: java -version
+      - name: Check Java and Gradle
+        run: |
+          java -version
+          gradle --version
 
-      - name: Build FPS OVERDRIVE
-        run: gradle build --no-daemon --stacktrace
+      - name: Build mod
+        run: gradle --no-daemon clean build
 
-      - name: Upload compiled JAR
+      - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: FPS-OVERDRIVE-1.21.11
           path: build/libs/*.jar
           if-no-files-found: error
-          retention-days: 14
