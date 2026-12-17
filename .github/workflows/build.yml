@@ -2,45 +2,59 @@
 name: Build FPS OVERDRIVE
 
 on:
-  workflow_dispatch:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
+
   pull_request:
+
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
+    name: Compile FPS OVERDRIVE
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Java 21
+      - name: Install Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: gradle
 
-      - name: Gradle 9.2.1
+      - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
 
-      - name: Check Java and Gradle
+      - name: Check Java
+        run: java -version
+
+      - name: Check Gradle
+        run: gradle --version
+
+      - name: Build FPS OVERDRIVE
+        run: gradle clean build --no-daemon --stacktrace
+
+      - name: List generated JAR files
+        if: success()
         run: |
-          java -version
-          gradle --version
+          echo "Generated files:"
+          ls -lah build/libs/
 
-      - name: Build mod
-        run: gradle --no-daemon clean build
-
-      - name: Upload JAR
+      - name: Upload FPS OVERDRIVE JAR
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: FPS-OVERDRIVE-1.21.11
           path: build/libs/*.jar
           if-no-files-found: error
+          retention-days: 14
